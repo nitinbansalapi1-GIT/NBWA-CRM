@@ -1,0 +1,350 @@
+/* ==========================================================================
+   NBWP CRM Premium Light Theme - Kanban CRM Dashboard
+   ========================================================================== */
+
+/* Define Design Tokens */
+:root {
+  --lion-primary: #00a884 !important;
+  --lion-primary-rgb: 0, 168, 132 !important;
+  --lion-primary-hover: #018f70 !important;
+  --lion-primary-dark: #008069 !important;
+  --lion-primary-light: rgba(0, 168, 132, 0.12) !important;
+  --lion-accent: #00a884 !important;
+  
+  --lion-font-heading: 'Outfit', sans-serif !important;
+  --lion-font-body: 'Inter', sans-serif !important;
+
+  --lion-bg-primary: #ffffff !important;
+  --lion-bg-secondary: #f0f2f5 !important;
+  --lion-bg-tertiary: #e9edef !important;
+  --lion-bg-hover: #f5f6f6 !important;
+  
+  --lion-border-light: #e9edef !important;
+  --lion-border-medium: #d1d7db !important;
+  
+  --lion-text-primary: #111b21 !important;
+  --lion-text-secondary: #3b4a54 !important;
+  --lion-text-muted: #667781 !important;
+  --lion-text-light: #8696a0 !important;
+
+  --lion-success: #00a884 !important;
+  --lion-error: #ea0038 !important;
+  --lion-warning: #e17d00 !important;
+  --lion-info: #0077c5 !important;
+
+  --lion-radius-sm: 6px !important;
+  --lion-radius-md: 10px !important;
+  --lion-radius-lg: 14px !important;
+  --lion-radius-xl: 18px !important;
+  
+  --lion-shadow-sm: 0 1px 3px rgba(0,0,0,0.04) !important;
+  --lion-shadow-md: 0 4px 14px rgba(0,0,0,0.06) !important;
+  --lion-shadow-lg: 0 10px 30px rgba(0,0,0,0.08) !important;
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  font-family: var(--lion-font-body) !important;
+  background: var(--lion-bg-secondary) !important;
+  color: var(--lion-text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--lion-border-medium) transparent !important;
+}
+
+*::-webkit-scrollbar {
+  width: 7px !important;
+  height: 7px !important;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--lion-border-medium) !important;
+  border-radius: var(--lion-radius-full) !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--lion-text-light) !important;
+}
+
+/* Primary text color replacements */
+[style*="color: #1f2937"],
+[style*="color:#1f2937"],
+[style*="color: #111827"],
+[style*="color: #374151"] {
+  color: var(--lion-text-primary) !important;
+}
+
+/* Secondary/Muted text color replacements */
+[style*="color: #6b7280"],
+[style*="color:#6b7280"],
+[style*="color: #9ca3af"],
+[style*="color: #4b5563"] {
+  color: var(--lion-text-secondary) !important;
+}
+
+/* ==========================================================================
+   Header & Top Bar Redesign
+   ========================================================================== */
+.top-bar || [style*="height: 60px"][style*="background: linear-gradient(135deg, #ef7417"] {
+  background: var(--lion-bg-primary) !important;
+  border-bottom: 1.5px solid var(--lion-border-light) !important;
+  height: 64px !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+}
+
+/* Replace specific WhatsApp-orange background header gradients */
+[style*="linear-gradient(135deg, #ef7417"] {
+  background: linear-gradient(135deg, var(--lion-primary-dark) 0%, var(--lion-primary) 100%) !important;
+}
+
+.topbar-title || [style*="font-size: 20px"][style*="font-weight: bold"] {
+  font-family: var(--lion-font-heading) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ==========================================================================
+   Kanban Board Grid Layout
+   ========================================================================== */
+.kanban-board {
+  background: var(--lion-bg-secondary) !important;
+  padding: 20px !important;
+  gap: 16px !important;
+}
+
+.kanban-column {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-lg) !important;
+  padding: 12px !important;
+  transition: all 0.25s ease !important;
+  box-sizing: border-box !important;
+}
+
+.kanban-column:hover {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: var(--lion-border-medium) !important;
+}
+
+.kanban-column-header {
+  background: var(--lion-bg-primary) !important;
+  border-radius: var(--lion-radius-md) var(--lion-radius-md) 0 0 !important;
+  border-bottom: 3px solid var(--lion-primary) !important;
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+}
+
+.column-count {
+  color: var(--lion-primary) !important;
+  font-family: var(--lion-font-heading) !important;
+  background: var(--lion-primary-light) !important;
+  padding: 2px 8px !important;
+  border-radius: var(--lion-radius-full) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  margin-left: 8px !important;
+}
+
+/* ==========================================================================
+   Kanban Chat Cards Redesign
+   ========================================================================== */
+.kanban-chat-card {
+  background: var(--lion-bg-primary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-md) !important;
+  padding: 14px !important;
+  margin-bottom: 10px !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  cursor: grab !important;
+  overflow: hidden !important;
+}
+
+.kanban-chat-card:hover {
+  background: var(--lion-bg-primary) !important;
+  border-color: var(--lion-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--lion-shadow-md) !important;
+}
+
+.kanban-chat-card:active {
+  cursor: grabbing !important;
+}
+
+/* Left vertical color indicator inside cards */
+.stage-color-indicator {
+  width: 4px !important;
+  border-radius: var(--lion-radius-full) !important;
+  height: 70% !important;
+}
+
+.chat-name {
+  font-family: var(--lion-font-heading) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--lion-text-primary) !important;
+  margin-bottom: 4px !important;
+}
+
+.chat-message {
+  font-size: 12px !important;
+  color: var(--lion-text-secondary) !important;
+  line-height: 1.4 !important;
+}
+
+.chat-time {
+  font-size: 11px !important;
+  color: var(--lion-text-muted) !important;
+}
+
+/* Unread Badge */
+.chat-unread-badge {
+  background: var(--lion-primary) !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: bold !important;
+  padding: 2px 6px !important;
+  border-radius: var(--lion-radius-full) !important;
+}
+
+/* ==========================================================================
+   Buttons & Action Pill Forms
+   ========================================================================== */
+button,
+.btn {
+  font-family: var(--lion-font-body) !important;
+  border-radius: var(--lion-radius-md) !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Target Orange Action Buttons */
+button[style*="background: #ef7417"],
+button[style*="background:#ef7417"],
+button[style*="background: linear-gradient(135deg, #ef7417"],
+button[style*="background: linear-gradient"] {
+  background: linear-gradient(135deg, var(--lion-primary) 0%, var(--lion-primary-dark) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 168, 132, 0.25) !important;
+}
+
+button[style*="background: #ef7417"]:hover,
+button[style*="background: linear-gradient"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(0, 168, 132, 0.35) !important;
+  filter: brightness(1.05) !important;
+}
+
+/* Default buttons overrides */
+button:not([style*="background: linear-gradient"]):not([style*="background:#ef7417"]):not([style*="background: #ef7417"]) {
+  background: var(--lion-bg-tertiary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  color: var(--lion-text-primary) !important;
+}
+
+button:not([style*="background"]):hover {
+  background: var(--lion-bg-hover) !important;
+  border-color: var(--lion-border-medium) !important;
+}
+
+/* Dropdowns, Selects & Inputs */
+input[type="text"],
+input[type="search"],
+select,
+textarea {
+  background: var(--lion-bg-tertiary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  color: var(--lion-text-primary) !important;
+  border-radius: var(--lion-radius-md) !important;
+  padding: 10px 14px !important;
+  outline: none !important;
+  font-family: var(--lion-font-body) !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  background: var(--lion-bg-primary) !important;
+  border-color: var(--lion-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.12) !important;
+}
+
+/* ==========================================================================
+   Analytics Dashboard Cards
+   ========================================================================== */
+.analytics-card {
+  background: var(--lion-bg-primary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-lg) !important;
+  padding: 20px !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+}
+
+.stage-stat-card {
+  background: var(--lion-bg-primary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-left: 4px solid var(--lion-primary) !important;
+  border-radius: var(--lion-radius-md) !important;
+  padding: 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+.stage-stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--lion-shadow-md) !important;
+}
+
+.value-display {
+  font-family: var(--lion-font-heading) !important;
+  font-weight: 700 !important;
+  color: #2e7d32 !important; /* Green for monetary value */
+}
+
+/* ==========================================================================
+   Modals & Popovers
+   ========================================================================== */
+[style*="background: rgba(0, 0, 0, 0.5)"] {
+  background: rgba(17, 27, 33, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+div[role="dialog"] || [role="menu"] {
+  background: var(--lion-bg-primary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-lg) !important;
+  box-shadow: var(--lion-shadow-lg) !important;
+}
+
+/* Success / Warning notifications */
+.success-message {
+  background: var(--lion-primary-light) !important;
+  color: var(--lion-primary) !important;
+  border: 1px solid rgba(0, 168, 132, 0.25) !important;
+}
+
+.error-message {
+  background: rgba(234, 0, 56, 0.08) !important;
+  color: var(--lion-error) !important;
+  border: 1px solid rgba(234, 0, 56, 0.2) !important;
+}
+
+/* Profile Images Circular Border */
+img[style*="border-radius: 50%"],
+img[style*="borderRadius:50%"] {
+  border: 2px solid var(--lion-border-light) !important;
+}

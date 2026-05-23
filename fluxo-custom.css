@@ -1,0 +1,228 @@
+/* ==========================================================================
+   NBWP CRM Premium Theme - Chatbot Flows Editor Dashboard
+   ========================================================================== */
+
+/* Define Design Tokens */
+:root {
+  --lion-primary: #00a884 !important;
+  --lion-primary-rgb: 0, 168, 132 !important;
+  --lion-primary-hover: #018f70 !important;
+  --lion-primary-dark: #008069 !important;
+  --lion-primary-light: rgba(0, 168, 132, 0.12) !important;
+  --lion-accent: #00a884 !important;
+  
+  --lion-font-heading: 'Outfit', sans-serif !important;
+  --lion-font-body: 'Inter', sans-serif !important;
+
+  /* Premium Slate Background (Flow Builder Aesthetic) */
+  --lion-bg-primary: #0f172a !important; /* Deep dark slate */
+  --lion-bg-secondary: #1e293b !important; /* Slate card surface */
+  --lion-bg-tertiary: #334155 !important;
+  --lion-bg-hover: #334155 !important;
+  
+  --lion-border-light: #1e293b !important;
+  --lion-border-medium: #334155 !important;
+  
+  --lion-text-primary: #f8fafc !important;
+  --lion-text-secondary: #94a3b8 !important;
+  --lion-text-muted: #64748b !important;
+  --lion-text-light: #64748b !important;
+
+  --lion-success: #00a884 !important;
+  --lion-error: #f43f5e !important;
+  --lion-warning: #fbbf24 !important;
+  --lion-info: #38bdf8 !important;
+
+  --lion-radius-sm: 6px !important;
+  --lion-radius-md: 10px !important;
+  --lion-radius-lg: 14px !important;
+  --lion-radius-xl: 18px !important;
+  
+  --lion-shadow-sm: 0 1px 3px rgba(0,0,0,0.2) !important;
+  --lion-shadow-md: 0 4px 16px rgba(0,0,0,0.3) !important;
+  --lion-shadow-lg: 0 10px 30px rgba(0,0,0,0.4) !important;
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  font-family: var(--lion-font-body) !important;
+  background: var(--lion-bg-primary) !important;
+  color: var(--lion-text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--lion-border-medium) transparent !important;
+}
+
+*::-webkit-scrollbar {
+  width: 7px !important;
+  height: 7px !important;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--lion-border-medium) !important;
+  border-radius: var(--lion-radius-full) !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--lion-text-light) !important;
+}
+
+/* Aggressive Inline Overrides for flows slate look */
+[style*="background: #ffffff"],
+[style*="background:#ffffff"],
+[style*="background: white"],
+[style*="background: rgb(255, 255, 255)"] {
+  background: var(--lion-bg-secondary) !important;
+}
+
+[style*="border: 1px solid #e5e7eb"],
+[style*="border:1px solid #e5e7eb"],
+[style*="borderColor: #e5e7eb"] {
+  border-color: var(--lion-border-light) !important;
+}
+
+[style*="color: #1f2937"],
+[style*="color: #111827"] {
+  color: var(--lion-text-primary) !important;
+}
+
+[style*="color: #6b7280"],
+[style*="color: #9ca3af"] {
+  color: var(--lion-text-secondary) !important;
+}
+
+/* ==========================================================================
+   Flows Navigation Header
+   ========================================================================== */
+.top-bar || [style*="height: 60px"] {
+  background: var(--lion-bg-secondary) !important;
+  border-bottom: 1.5px solid var(--lion-border-light) !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Header dynamic orange gradient override */
+[style*="linear-gradient(135deg, #ef7417"] {
+  background: linear-gradient(135deg, var(--lion-primary-dark) 0%, var(--lion-primary) 100%) !important;
+}
+
+/* ==========================================================================
+   Visual Flow Node Chips Redesign (Subtle Glassmorphism)
+   ========================================================================== */
+.flow-node || [style*="border-radius: 8px"][style*="box-shadow"] {
+  background: var(--lion-bg-secondary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-md) !important;
+  box-shadow: var(--lion-shadow-md) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.flow-node:hover || [style*="border-radius: 8px"]:hover {
+  border-color: var(--lion-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--lion-shadow-lg) !important;
+}
+
+.flow-node-header {
+  background: var(--lion-primary-light) !important;
+  border-bottom: 1px solid var(--lion-border-light) !important;
+  padding: 10px 14px !important;
+  font-family: var(--lion-font-heading) !important;
+  font-weight: 600 !important;
+  color: var(--lion-primary) !important;
+  border-radius: var(--lion-radius-md) var(--lion-radius-md) 0 0 !important;
+}
+
+.flow-node-body {
+  padding: 14px !important;
+  color: var(--lion-text-secondary) !important;
+}
+
+/* Connection points/sockets */
+.flow-socket {
+  background: var(--lion-bg-tertiary) !important;
+  border: 2px solid var(--lion-primary) !important;
+  width: 10px !important;
+  height: 10px !important;
+  transition: all 0.15s ease !important;
+}
+
+.flow-socket:hover {
+  transform: scale(1.3) !important;
+  background: var(--lion-primary) !important;
+}
+
+/* ==========================================================================
+   Forms, Selects & Textareas inside node editor
+   ========================================================================== */
+input[type="text"],
+select,
+textarea {
+  background: var(--lion-bg-tertiary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  color: var(--lion-text-primary) !important;
+  border-radius: var(--lion-radius-md) !important;
+  padding: 8px 12px !important;
+  outline: none !important;
+  font-family: var(--lion-font-body) !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  background: var(--lion-bg-secondary) !important;
+  border-color: var(--lion-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.15) !important;
+}
+
+/* ==========================================================================
+   Buttons Redesign
+   ========================================================================== */
+button,
+.btn {
+  font-family: var(--lion-font-body) !important;
+  border-radius: var(--lion-radius-md) !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Target Orange Action Buttons */
+button[style*="background: #ef7417"],
+button[style*="background:#ef7417"],
+button[style*="background: linear-gradient(135deg, #ef7417"],
+button[style*="background: linear-gradient"] {
+  background: linear-gradient(135deg, var(--lion-primary) 0%, var(--lion-primary-dark) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 168, 132, 0.25) !important;
+}
+
+button[style*="background: #ef7417"]:hover,
+button[style*="background: linear-gradient"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(0, 168, 132, 0.35) !important;
+}
+
+/* Default buttons overrides */
+button:not([style*="background: linear-gradient"]):not([style*="background:#ef7417"]):not([style*="background: #ef7417"]) {
+  background: var(--lion-bg-tertiary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  color: var(--lion-text-primary) !important;
+}
+
+button:not([style*="background"]):hover {
+  background: var(--lion-bg-hover) !important;
+  border-color: var(--lion-border-medium) !important;
+}

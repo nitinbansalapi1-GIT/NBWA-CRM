@@ -1,0 +1,648 @@
+/* ==========================================================================
+   LionCRM Modern WhatsApp-Style Design System
+   ========================================================================== */
+
+/* Design Tokens & Colors */
+:root {
+  /* Light Theme (WhatsApp Green Classic) */
+  --wa-primary: #008069;
+  --wa-primary-rgb: 0, 128, 105;
+  --wa-accent: #00a884;
+  --wa-accent-hover: #018f70;
+  --wa-bg-app: #f0f2f5;
+  --wa-bg-card: #ffffff;
+  --wa-bg-input: #f0f2f5;
+  --wa-border: #e9edef;
+  
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #3b4a54;
+  --wa-text-muted: #667781;
+  --wa-text-light: #8696a0;
+
+  --wa-success: #00a884;
+  --wa-success-bg: #dcfce7;
+  --wa-warning: #e17d00;
+  --wa-warning-bg: #fef3c7;
+  --wa-error: #ea0038;
+  --wa-error-bg: #fee2e2;
+
+  --wa-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --wa-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --wa-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --wa-radius-sm: 6px;
+  --wa-radius-md: 10px;
+  --wa-radius-lg: 16px;
+  --wa-radius-full: 9999px;
+  
+  --wa-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --wa-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --wa-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Overrides (Applied via .lion-dark class) */
+.lion-dark,
+body.lion-dark {
+  --wa-primary: #202c33;
+  --wa-primary-rgb: 32, 44, 51;
+  --wa-accent: #00a884;
+  --wa-accent-hover: #06cf9c;
+  --wa-bg-app: #111b21;
+  --wa-bg-card: #202c33;
+  --wa-bg-input: #2a3942;
+  --wa-border: #2a3942;
+  
+  --wa-text-primary: #e9edef;
+  --wa-text-secondary: #8696a0;
+  --wa-text-muted: #667781;
+  --wa-text-light: #667781;
+
+  --wa-success: #00a884;
+  --wa-success-bg: rgba(0, 168, 132, 0.15);
+  --wa-warning: #ffbc38;
+  --wa-warning-bg: rgba(255, 188, 56, 0.15);
+  --wa-error: #f84b65;
+  --wa-error-bg: rgba(248, 75, 101, 0.15);
+
+  --wa-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --wa-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --wa-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Global Reset & Body */
+body {
+  width: 380px;
+  min-height: 480px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--wa-font-body);
+  background: var(--wa-bg-app);
+  color: var(--wa-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wa-border);
+  border-radius: var(--wa-radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wa-text-light);
+}
+
+/* Main App Wrapper */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Header Component
+   ========================================================================== */
+.header {
+  background: var(--wa-primary);
+  padding: 20px 18px 24px;
+  box-shadow: var(--wa-shadow-md);
+  border-bottom: 1px solid var(--wa-border);
+  transition: var(--wa-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header subtle glowing decoration */
+.header::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(var(--wa-primary-rgb), 0.15);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.header h1 {
+  font-family: var(--wa-font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+  font-size: 12px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Open Kanban Button Inside Header */
+.header button {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: var(--wa-radius-full) !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-family: var(--wa-font-body) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: var(--wa-transition) !important;
+}
+
+.header button:hover {
+  background: #ffffff !important;
+  color: var(--wa-primary) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.header button:active {
+  transform: translateY(0) !important;
+}
+
+.header button svg {
+  stroke: currentColor !important;
+  transition: transform 0.2s ease;
+}
+
+.header button:hover svg {
+  transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   License Status Container
+   ========================================================================== */
+.license-active,
+.license-inactive {
+  flex: 1;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Status Cards (Success / Warning blocks) */
+.status-card {
+  background: var(--wa-bg-card);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-lg);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--wa-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: var(--wa-transition);
+}
+
+.status-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--wa-shadow-md);
+  border-color: var(--wa-accent);
+}
+
+/* Large Checkmark / Warning Icons */
+.status-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--wa-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 14px;
+  transition: var(--wa-transition);
+}
+
+.status-card.success .status-icon {
+  background: var(--wa-success-bg);
+  color: var(--wa-success);
+  border: 1px solid rgba(0, 168, 132, 0.2);
+}
+
+.status-card.warning .status-icon {
+  background: var(--wa-warning-bg);
+  color: var(--wa-warning);
+  border: 1px solid rgba(225, 125, 0, 0.2);
+}
+
+.status-card h2 {
+  font-family: var(--wa-font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+
+.status-card p {
+  font-size: 13px;
+  color: var(--wa-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+/* ==========================================================================
+   License Active Content
+   ========================================================================== */
+.license-info {
+  width: 100%;
+  border-top: 1px solid var(--wa-border);
+  padding-top: 14px;
+  margin-bottom: 8px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--wa-border);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  color: var(--wa-text-muted);
+  font-weight: 500;
+}
+
+.info-row .value {
+  color: var(--wa-text-primary);
+  font-weight: 600;
+  font-family: var(--wa-font-heading);
+}
+
+/* Highlighted valid value badge */
+.status-valid {
+  color: var(--wa-success) !important;
+  background: var(--wa-success-bg);
+  padding: 2px 8px;
+  border-radius: var(--wa-radius-sm);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   License Inactive Content & Form
+   ========================================================================== */
+.phone-detected {
+  background: var(--wa-bg-input);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-md);
+  padding: 10px 14px;
+  width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.phone-detected .label {
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+  font-weight: 500;
+}
+
+.phone-detected .value {
+  font-family: var(--wa-font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wa-accent);
+}
+
+.license-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.license-input {
+  width: 100%;
+  background: var(--wa-bg-input);
+  border: 1.5px solid var(--wa-border);
+  border-radius: var(--wa-radius-md);
+  color: var(--wa-text-primary);
+  padding: 12px;
+  font-family: var(--wa-font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  resize: none;
+  box-sizing: border-box;
+  transition: var(--wa-transition);
+}
+
+.license-input::placeholder {
+  color: var(--wa-text-light);
+}
+
+.license-input:focus {
+  border-color: var(--wa-accent);
+  background: var(--wa-bg-card);
+  box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.15);
+}
+
+/* Feedback messages */
+.error-message {
+  background: var(--wa-error-bg);
+  color: var(--wa-error);
+  border: 1px solid rgba(234, 0, 56, 0.15);
+  border-radius: var(--wa-radius-md);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: left;
+  box-sizing: border-box;
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.info-message {
+  background: var(--wa-warning-bg);
+  color: var(--wa-warning);
+  border: 1px solid rgba(225, 125, 0, 0.15);
+  border-radius: var(--wa-radius-md);
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  box-sizing: border-box;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--wa-radius-md);
+  font-family: var(--wa-font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: var(--wa-transition);
+}
+
+.btn-primary {
+  background: var(--wa-accent);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 168, 132, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--wa-accent-hover);
+  box-shadow: 0 4px 12px rgba(0, 168, 132, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: var(--wa-border);
+  color: var(--wa-text-light);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--wa-error);
+  border: 1px solid var(--wa-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--wa-error-bg);
+  border-color: rgba(234, 0, 56, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Footer Component
+   ========================================================================== */
+.footer {
+  padding: 16px;
+  text-align: center;
+  border-top: 1px solid var(--wa-border);
+  background: var(--wa-bg-card);
+  transition: var(--wa-transition);
+  margin-top: auto;
+}
+
+.security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--wa-bg-app);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-full);
+  padding: 6px 14px;
+}
+
+.badge-icon {
+  font-size: 12px;
+}
+
+.badge-text {
+  font-family: var(--wa-font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wa-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Modal Dialog overlays Override (Non-Destructive Glassmorphism)
+   ========================================================================== */
+
+/* Target backdrop overlay dynamically via React inline style indicators */
+div[style*="position: fixed"][style*="z-index"] {
+  background: rgba(17, 27, 33, 0.75) !important; /* WhatsApp slate backdrop */
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  animation: fadeIn 0.25s ease-out !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Target inner modal box child inside the fixed overlay wrapper */
+div[style*="position: fixed"][style*="z-index"] > div {
+  background: var(--wa-bg-card) !important;
+  border: 1px solid var(--wa-border) !important;
+  border-radius: var(--wa-radius-lg) !important;
+  padding: 24px !important;
+  max-width: 320px !important;
+  width: 90% !important;
+  box-shadow: var(--wa-shadow-lg) !important;
+  box-sizing: border-box !important;
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  text-align: center !important;
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Override text styles inside confirmation modal */
+div[style*="position: fixed"][style*="z-index"] h3 {
+  font-family: var(--wa-font-heading) !important;
+  font-weight: 700 !important;
+  margin: 0 0 12px 0 !important;
+  letter-spacing: -0.01em !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] p {
+  font-family: var(--wa-font-body) !important;
+  color: var(--wa-text-secondary) !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Override lists (backup contents) inside confirmation modal */
+div[style*="position: fixed"][style*="z-index"] ul {
+  text-align: left !important;
+  background: var(--wa-bg-app) !important;
+  border: 1px solid var(--wa-border) !important;
+  border-radius: var(--wa-radius-md) !important;
+  padding: 12px 14px 12px 28px !important;
+  margin: 0 0 20px 0 !important;
+  box-sizing: border-box !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] li {
+  font-family: var(--wa-font-body) !important;
+  font-size: 12px !important;
+  color: var(--wa-text-secondary) !important;
+  margin-bottom: 6px !important;
+  line-height: 1.4 !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Override confirmation button layouts and individual button styling */
+div[style*="position: fixed"][style*="z-index"] div[style*="display: flex"] {
+  display: flex !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] button {
+  flex: 1 !important;
+  padding: 10px 16px !important;
+  border-radius: var(--wa-radius-md) !important;
+  font-family: var(--wa-font-body) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: var(--wa-transition) !important;
+}
+
+/* Modal Cancel Button */
+div[style*="position: fixed"][style*="z-index"] button[onClick*="close"] ||
+div[style*="position: fixed"][style*="z-index"] button:first-of-type {
+  background: transparent !important;
+  color: var(--wa-text-secondary) !important;
+  border: 1px solid var(--wa-border) !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] button:first-of-type:hover {
+  background: var(--wa-bg-input) !important;
+  color: var(--wa-text-primary) !important;
+}
+
+/* Modal Action Button (Clear / Download Backup) */
+div[style*="position: fixed"][style*="z-index"] button:last-of-type {
+  background: var(--wa-accent) !important; /* Green action by default */
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* If button is highlighted in red in inline style (e.g. background: "#ff6b6b" for deactivation/clear) */
+div[style*="position: fixed"][style*="z-index"] button[style*="background: rgb(255, 107, 107)"],
+div[style*="position: fixed"][style*="z-index"] button[style*="background:#ff6b6b"] {
+  background: var(--wa-error) !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] button:last-of-type:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+div[style*="position: fixed"][style*="z-index"] button:last-of-type:active {
+  transform: translateY(0) !important;
+}

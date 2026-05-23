@@ -1,0 +1,1 @@
+(()=>{"use strict";!function(){try{if(document.getElementById("lion-gmaps-inject"))return;const e=chrome.runtime?.getURL?.("gmapsInject.bundle.js");if(!e)return;const t=document.createElement("script");t.id="lion-gmaps-inject",t.src=e,(document.head||document.documentElement).appendChild(t),t.onload=()=>t.remove()}catch(e){}}()})();

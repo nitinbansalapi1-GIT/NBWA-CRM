@@ -1,0 +1,514 @@
+/* ==========================================================================
+   NBWP CRM Premium Injected Sidebar & WhatsApp Redesign
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+
+/* CSS Variables Override - NBWP WhatsApp Teal & Modern Dark Theme */
+:root, :host {
+  /* Branding & Accents */
+  --lion-primary: #00a884 !important;
+  --lion-primary-rgb: 0, 168, 132 !important;
+  --lion-primary-hover: #018f70 !important;
+  --lion-primary-hover-rgb: 1, 143, 112 !important;
+  --lion-primary-light: rgba(0, 168, 132, 0.12) !important;
+  --lion-primary-dark: #008069 !important;
+  --lion-accent: #00a884 !important;
+  
+  /* Font Family Stacks */
+  --lion-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  --lion-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+
+  /* Theme Radiuses (Subtle modern rounding) */
+  --lion-radius-sm: 6px !important;
+  --lion-radius-md: 10px !important;
+  --lion-radius-lg: 14px !important;
+  --lion-radius-xl: 18px !important;
+  --lion-radius-full: 9999px !important;
+
+  /* Theme Shadows */
+  --lion-shadow-sm: 0 1px 3px rgba(0,0,0,0.05) !important;
+  --lion-shadow-md: 0 4px 14px rgba(0,0,0,0.05) !important;
+  --lion-shadow-lg: 0 10px 30px rgba(0,0,0,0.06) !important;
+  --lion-shadow-xl: 0 20px 40px rgba(0,0,0,0.08) !important;
+  --lion-shadow-primary: 0 4px 14px rgba(0, 168, 132, 0.25) !important;
+
+  /* Premium Buttons */
+  --lion-btn-primary-gradient: linear-gradient(135deg, #00a884 0%, #008069 100%) !important;
+  --lion-btn-primary-shadow: 0 4px 12px rgba(0, 168, 132, 0.2) !important;
+  
+  /* Light Mode Layout Overrides */
+  --lion-bg-primary: #ffffff !important;
+  --lion-bg-secondary: #f0f2f5 !important;
+  --lion-bg-tertiary: #e9edef !important;
+  --lion-bg-hover: #f5f6f6 !important;
+  
+  --lion-border-light: #e9edef !important;
+  --lion-border-medium: #d1d7db !important;
+  --lion-border-dark: #8696a0 !important;
+  
+  --lion-text-primary: #111b21 !important;
+  --lion-text-secondary: #3b4a54 !important;
+  --lion-text-muted: #667781 !important;
+  --lion-text-light: #8696a0 !important;
+
+  /* Status Colors (Light Theme) */
+  --lion-success: #00a884 !important;
+  --lion-success-light: #dcfce7 !important;
+  --lion-error: #ea0038 !important;
+  --lion-error-light: #fee2e2 !important;
+  --lion-warning: #e17d00 !important;
+  --lion-warning-light: #fef3c7 !important;
+  --lion-info: #0077c5 !important;
+  --lion-info-light: #e0f2fe !important;
+
+  /* Injected Sidebar Specs */
+  --lion-sidebar-start: #ffffff !important;
+  --lion-sidebar-end: #f0f2f5 !important;
+  --lion-sidebar-border: #e9edef !important;
+  --lion-sidebar-text: #111b21 !important;
+  --lion-sidebar-text-muted: #667781 !important;
+  --lion-sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f0f2f5 100%) !important;
+
+  /* Dynamic Header Components */
+  --lion-header-bg: #008069 !important;
+  --lion-header-border: #006b57 !important;
+  --lion-header-text: #ffffff !important;
+  --lion-header-text-muted: rgba(255, 255, 255, 0.7) !important;
+  --lion-header-gradient: linear-gradient(135deg, #008069 0%, #00a884 100%) !important;
+  --lion-tab-bar-bg: #f0f2f5 !important;
+  --lion-tab-bar-border: #e9edef !important;
+  --lion-icon-color: #54656f !important;
+  --lion-icon-hover-color: #111b21 !important;
+}
+
+/* Dark Mode Overrides (When .lion-dark is present or inside dark theme contexts) */
+.lion-dark,
+body.dark,
+[data-color-scheme="dark"] {
+  --lion-bg-primary: #111b21 !important;
+  --lion-bg-secondary: #202c33 !important;
+  --lion-bg-tertiary: #2a3942 !important;
+  --lion-bg-hover: #2a3942 !important;
+  
+  --lion-border-light: #222e35 !important;
+  --lion-border-medium: #2a3942 !important;
+  --lion-border-dark: #667781 !important;
+  
+  --lion-text-primary: #e9edef !important;
+  --lion-text-secondary: #8696a0 !important;
+  --lion-text-muted: #667781 !important;
+  --lion-text-light: #667781 !important;
+
+  /* Status Colors (Dark Theme) */
+  --lion-success: #00a884 !important;
+  --lion-success-light: rgba(0, 168, 132, 0.15) !important;
+  --lion-error: #f84b65 !important;
+  --lion-error-light: rgba(248, 75, 101, 0.15) !important;
+  --lion-warning: #ffbc38 !important;
+  --lion-warning-light: rgba(255, 188, 56, 0.15) !important;
+  --lion-info: #38bdf8 !important;
+  --lion-info-light: rgba(56, 189, 248, 0.15) !important;
+
+  /* Injected Sidebar Specs (Dark) */
+  --lion-sidebar-start: #111b21 !important;
+  --lion-sidebar-end: #202c33 !important;
+  --lion-sidebar-border: #222e35 !important;
+  --lion-sidebar-text: #e9edef !important;
+  --lion-sidebar-text-muted: #8696a0 !important;
+  --lion-sidebar-gradient: linear-gradient(180deg, #111b21 0%, #202c33 100%) !important;
+
+  /* Dynamic Header Components (Dark) */
+  --lion-header-bg: #202c33 !important;
+  --lion-header-border: #2a3942 !important;
+  --lion-header-text: #e9edef !important;
+  --lion-header-text-muted: #8696a0 !important;
+  --lion-header-gradient: linear-gradient(135deg, #202c33 0%, #111b21 100%) !important;
+  --lion-tab-bar-bg: #111b21 !important;
+  --lion-tab-bar-border: #222e35 !important;
+  --lion-icon-color: #8696a0 !important;
+  --lion-icon-hover-color: #e9edef !important;
+}
+
+/* ==========================================================================
+   Typography & Typography Hierarchy
+   ========================================================================== */
+body, 
+div, 
+span, 
+button, 
+input, 
+textarea,
+p {
+  font-family: var(--lion-font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--lion-font-heading) !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Precise Text Alignment & Contrast */
+.crm-name,
+.tabs-col-title,
+.todo-panel-title h3,
+.status-sidebar-item {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* ==========================================================================
+   Top Navigation & Tabs Redesign
+   ========================================================================== */
+.wa-crm-stages-bar {
+  background: var(--lion-bg-primary) !important;
+  border-bottom: 1px solid var(--lion-border-light) !important;
+  height: 44px !important; /* Slightly taller for better spacing */
+  padding: 0 16px !important;
+  gap: 10px !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+  transition: all 0.25s ease !important;
+  align-items: center !important;
+}
+
+.crm-submenu {
+  background: var(--lion-bg-secondary) !important;
+  border-bottom: 1px solid var(--lion-border-light) !important;
+  box-shadow: var(--lion-shadow-md) !important;
+  border-radius: 0 0 var(--lion-radius-lg) var(--lion-radius-lg) !important;
+}
+
+/* Option blocks inside top crm selector */
+.crm-option {
+  padding: 12px 20px !important;
+  gap: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.crm-option:hover {
+  background: var(--lion-bg-hover) !important;
+  transform: translateX(2px);
+}
+
+/* Back button design */
+.wa-crm-back-btn {
+  background: var(--lion-bg-tertiary) !important;
+  border-radius: var(--lion-radius-sm) !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--lion-text-secondary) !important;
+}
+
+.wa-crm-back-btn:hover {
+  background: var(--lion-primary) !important;
+  color: #ffffff !important;
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Sidebar Spacing & Modernized Grid
+   ========================================================================== */
+.status-sidebar {
+  padding: 20px 14px !important;
+  gap: 8px !important;
+  background: var(--lion-bg-primary) !important;
+  border-right-color: var(--lion-border-light) !important;
+}
+
+.status-sidebar-item {
+  padding: 12px 16px !important;
+  border-radius: var(--lion-radius-md) !important;
+  font-weight: 500 !important;
+  color: var(--lion-text-secondary) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.status-sidebar-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3.5px;
+  height: 60%;
+  background: var(--lion-primary);
+  border-radius: 0 4px 4px 0;
+  transition: all 0.2s ease !important;
+}
+
+.status-sidebar-item:hover {
+  background: var(--lion-bg-hover) !important;
+  color: var(--lion-text-primary) !important;
+  transform: translateX(2px);
+}
+
+.status-sidebar-item.active || 
+.status-sidebar-item[style*="background"] {
+  background: var(--lion-primary-light) !important;
+  color: var(--lion-primary) !important;
+  font-weight: 600 !important;
+}
+
+.status-sidebar-item.active::before,
+.status-sidebar-item[style*="background"]::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* Badge counts on sidebar */
+.status-sidebar-count {
+  background: var(--lion-bg-tertiary) !important;
+  color: var(--lion-text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  padding: 3px 9px !important;
+  border-radius: var(--lion-radius-full) !important;
+  transition: all 0.2s ease !important;
+}
+
+.status-sidebar-item:hover .status-sidebar-count {
+  background: var(--lion-border-medium) !important;
+}
+
+.status-sidebar-item.active .status-sidebar-count,
+.status-sidebar-item[style*="background"] .status-sidebar-count {
+  background: var(--lion-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Calendar & Webhook Left panels spacing */
+.calendar-left-panel,
+.webhook-sidebar {
+  padding: 24px 16px !important;
+  background: var(--lion-bg-secondary) !important;
+  border-right-color: var(--lion-border-light) !important;
+}
+
+.webhook-sidebar-title {
+  font-family: var(--lion-font-heading) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 12px !important;
+}
+
+/* ==========================================================================
+   Chat Filters & Quick Reply Tags
+   ========================================================================== */
+.wa-crm-stage-filter {
+  background: var(--lion-bg-tertiary) !important;
+  color: var(--lion-text-secondary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-full) !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.wa-crm-stage-filter:hover {
+  background: var(--lion-bg-hover) !important;
+  border-color: var(--lion-border-medium) !important;
+  transform: translateY(-1px);
+}
+
+.wa-crm-stage-filter.active ||
+.wa-crm-stage-filter[style*="background"] {
+  background: var(--lion-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--lion-primary) !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+}
+
+/* ==========================================================================
+   Redesigned Premium Buttons
+   ========================================================================== */
+button,
+.btn,
+.add-tab-btn,
+.tabs-action-btn {
+  border-radius: var(--lion-radius-md) !important;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 600 !important;
+}
+
+/* Style main active action buttons injected */
+.add-tab-btn,
+button.btn-primary,
+button[style*="background: var(--lion-primary)"] {
+  background: var(--lion-btn-primary-gradient) !important;
+  box-shadow: var(--lion-btn-primary-shadow) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.add-tab-btn:hover,
+button.btn-primary:hover,
+button[style*="background: var(--lion-primary)"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(0, 168, 132, 0.35) !important;
+  filter: brightness(1.08) !important;
+}
+
+.add-tab-btn:active,
+button.btn-primary:active {
+  transform: translateY(0) !important;
+}
+
+/* Style standard action buttons with border overrides */
+.tabs-action-btn {
+  background: var(--lion-bg-primary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+}
+
+.tabs-action-btn:hover {
+  background: var(--lion-bg-hover) !important;
+  border-color: var(--lion-border-medium) !important;
+  transform: scale(1.05);
+}
+
+/* Spacing and margins on custom buttons inside modal dialog footer */
+.add-tab-footer button {
+  padding: 10px 22px !important;
+  font-size: 13.5px !important;
+}
+
+/* ==========================================================================
+   Dynamic Glassmorphism Backdrop Effects (Subtle & Clean)
+   ========================================================================== */
+.tabs-manager-backdrop,
+.add-tab-backdrop {
+  background: rgba(17, 27, 33, 0.7) !important; /* Elegant dark glaze overlay */
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  animation: filterFadeIn 0.3s ease-out !important;
+}
+
+@keyframes filterFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Dialog containers */
+.tabs-manager-modal,
+.add-tab-modal || 
+div[class*="-modal"] {
+  background: var(--lion-bg-primary) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-lg) !important;
+  box-shadow: var(--lion-shadow-xl) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Top bar of injected modals */
+.tabs-manager-header,
+.add-tab-header {
+  background: var(--lion-bg-secondary) !important;
+  border-bottom: 1px solid var(--lion-border-light) !important;
+  padding: 20px 28px !important;
+}
+
+.tabs-close-btn,
+.add-tab-close {
+  background: var(--lion-bg-tertiary) !important;
+  border: 1px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-sm) !important;
+  color: var(--lion-text-secondary) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tabs-close-btn:hover,
+.add-tab-close:hover {
+  background: var(--lion-error-light) !important;
+  color: var(--lion-error) !important;
+  border-color: rgba(248, 75, 101, 0.2) !important;
+  transform: rotate(90deg);
+}
+
+/* Form controls focus states inside modal */
+.add-tab-input,
+.add-tab-textarea,
+input[type="text"],
+textarea {
+  background: var(--lion-bg-input, var(--lion-bg-secondary)) !important;
+  border: 1.5px solid var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-md) !important;
+  color: var(--lion-text-primary) !important;
+  outline: none !important;
+  padding: 10px 14px !important;
+  font-size: 13.5px !important;
+  transition: all 0.22s ease !important;
+  box-sizing: border-box !important;
+}
+
+.add-tab-input:focus,
+.add-tab-textarea:focus,
+input[type="text"]:focus,
+textarea:focus {
+  background: var(--lion-bg-primary) !important;
+  border-color: var(--lion-primary) !important;
+  box-shadow: 0 0 0 3.5px rgba(0, 168, 132, 0.12) !important;
+}
+
+/* Table overrides inside modals */
+.tabs-table {
+  border-color: var(--lion-border-light) !important;
+  border-radius: var(--lion-radius-md) !important;
+  box-shadow: var(--lion-shadow-sm) !important;
+}
+
+.tabs-table-header {
+  background: var(--lion-bg-secondary) !important;
+  border-bottom-color: var(--lion-border-light) !important;
+  color: var(--lion-text-secondary) !important;
+  font-family: var(--lion-font-heading) !important;
+  font-size: 11.5px !important;
+}
+
+.tabs-table-row {
+  border-bottom-color: var(--lion-border-light) !important;
+  transition: all 0.15s ease !important;
+}
+
+.tabs-table-row:hover {
+  background: var(--lion-bg-hover) !important;
+}
+
+.tabs-col-title {
+  font-size: 13.5px !important;
+}
+
+.tabs-col-details {
+  font-size: 12.5px !important;
+}
+
+/* Drag indicator */
+.drag-icon:hover {
+  color: var(--lion-primary) !important;
+}
+
+/* ==========================================================================
+   Icon & Native WhatsApp Layout Compatibility
+   ========================================================================== */
+/* Ensure icons inherit transitions beautifully */
+svg, 
+img {
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* Hover effects for visual icons */
+img:hover, 
+svg:hover {
+  filter: brightness(1.05) !important;
+}
+
+/* Adjustments for spacing in WhatsApp header elements to ensure native sidebar fit */
+.tabs-manager-body,
+.add-tab-body {
+  padding: 24px 28px !important;
+  scrollbar-width: thin !important;
+}

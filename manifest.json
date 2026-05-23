@@ -1,0 +1,52 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon-128.png",
+         "16": "icons/icon-16.png",
+         "34": "icons/icon-34.png",
+         "48": "icons/icon-48.png"
+      }
+   },
+   "background": {
+      "service_worker": "background.bundle.js"
+   },
+   "content_scripts": [ {
+      "css": [ "whatsapp-sidebar-redesign.css" ],
+      "js": [ "contentScript.bundle.js" ],
+      "matches": [ "*://*.whatsapp.com/*" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": false,
+      "js": [ "gmapsEarly.bundle.js" ],
+      "matches": [ "*://*.google.com/maps*", "*://www.google.com/maps*" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": false,
+      "js": [ "gmapsContent.bundle.js" ],
+      "matches": [ "*://*.google.com/maps*", "*://www.google.com/maps*" ],
+      "run_at": "document_idle"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+   },
+   "default_locale": "en",
+   "description": "NBWP CRM extension",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "icons/icon-128.png",
+      "16": "icons/icon-16.png",
+      "34": "icons/icon-34.png",
+      "48": "icons/icon-48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr9c7885bJi2ULuiQKf9ySskKpC6RElCkUGcwXQ2j81XiDWxb6xUS7K3tdTuooX92x3f9P5XY2vxZqHLaOtBjOAQYz7pZFVQX4AdX6xVKhVIYleP2xxB/Ofq1hCKnxU7PlrM8hXQG09KR4w8sFlX4Kk3muyMR0XzN5w4KKxuHRLE36kv0QISxhfAyKDEFdwQqFqyfhV0MziHPsFi4uX+g+6rCVm+9Rb14uXvD7iTCfpePBJg0aQJ2fpIRoah8ni1yZcesegN2/rQyEhdaDw4ezIAgSJkEvDWXOuY8Y14JhV9j7YkdvRzbhmB+J+KzKWoOXlNnF1hnDzxqvp0ZYR8WHQIDAQAB",
+   "manifest_version": 3,
+   "name": "NBWP CRM",
+   "permissions": [ "storage", "tabs", "unlimitedStorage", "management", "scripting", "alarms", "notifications" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "5.3",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "pkg/*.wasm", "pkg/*.js", "injectScript.bundle.js", "gmapsInject.bundle.js", "gmapsContent.bundle.js", "gmapsEarly.bundle.js", "dist/wppconnect-wa.js", "wasm_license_sw.js", "wasm_license_bg.wasm", "kanban.html", "kanban.bundle.js", "kanban-dark.css", "whatsapp-sidebar-redesign.css", "icons/*.png", "icons/features/*.png", "icons/features/*.svg", "data/*.lcx", "data/checksums.json", "*.bundle.js", "*.chunk.js", "*.worker.js", "*.mjs" ],
+      "use_dynamic_url": false
+   } ]
+}
